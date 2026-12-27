@@ -1,7 +1,7 @@
 window.VA={
  "brand": {
   "name": "View Art",
-  "logo": ""
+  "logo": "media/logo.png"
  },
  "hero": {
   "title": [
