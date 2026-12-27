@@ -298,7 +298,7 @@ window.VA={
   ]
  },
  "contact": {
-  "whatsapp": "",
+  "whatsapp": "07732293179",
   "instagram": "viewart.ad",
   "email": "",
   "city": [
