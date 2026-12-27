@@ -83,13 +83,17 @@ header::after{content:"";position:absolute;bottom:-1px;left:36px;right:36px;heig
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:32px;background:var(--card2);border:1px solid var(--line);border-radius:36px;padding:clamp(14px,2.4vw,28px)}
 .stage .tx{padding-inline-start:clamp(6px,1.6vw,22px)}.stage h3{font-size:clamp(26px,3.6vw,42px);font-weight:800}.stage .k{color:var(--hot);font-weight:600}.sw>*{animation:swp .7s calc(var(--i)*80ms) cubic-bezier(.16,1,.3,1) both}@keyframes swp{from{opacity:0;transform:translateY(34px)}}
 .vid{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:#000;perspective:900px}.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path 0s .9s}.vid video.on{clip-path:inset(0);z-index:2;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}.vid video.was{clip-path:inset(0);z-index:1}
+.vid .bk{position:absolute;inset:-30px;background:center/cover;filter:blur(24px) brightness(.55);opacity:0;transition:opacity .6s}.vid .bk.on{opacity:1}.vid video.tall{object-fit:contain}
+.full{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:20px;padding:6px 24px;border:0;border-radius:99px;background:var(--hot);color:var(--on);font-weight:600;transition:transform .3s}.full:hover{transform:translateY(-3px)}.full svg{width:20px;height:20px;fill:currentColor;flex:none}
+#pl{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;color:var(--ink)}#pl::backdrop{background:#020c12eb}#pl video{display:block;height:min(88dvh,calc((100vw - 28px)*16/9));aspect-ratio:9/16;border-radius:24px;background:#000}#pl.wide video{height:auto;width:min(1100px,100vw - 28px);aspect-ratio:auto;max-height:88dvh}#px{position:absolute;z-index:2;top:12px;inset-inline-end:12px;background:#06141dd9}
 .nv{display:flex;align-items:center;gap:10px;margin-top:26px}.nv .mono{margin-inline-end:auto;font-size:17px}[dir=rtl] .nv button svg{transform:scaleX(-1)}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}.tabs button{max-width:260px;width:100%;position:relative;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1.5;opacity:.55;transition:opacity .3s,transform .3s}.tabs button:hover{transform:translateY(-4px);opacity:1}.tabs button[aria-pressed=true]{opacity:1;border-color:var(--hot)}.tabs img{width:100%;height:100%;object-fit:cover;display:block}.tabs button::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--hot);transform:scaleX(0);transform-origin:left}[dir=rtl] .tabs button::after{transform-origin:right}.tabs button[aria-pressed=true]::after{transform:scaleX(var(--q,0))}
-@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr);border-radius:30px}.vid{order:-1;border-radius:20px}.stage .tx{padding:0 6px 8px}.tabs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media(max-width:680px){.vid{aspect-ratio:1}#sw{min-height:216px}.stage{grid-template-columns:minmax(0,1fr);border-radius:30px}.vid{order:-1;border-radius:20px}.stage .tx{padding:0 6px 8px}.tabs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 </style>
 <div class="strip" aria-hidden="true"><div id="mq"></div></div>
 <section id="work"><h2 data-c="work.title" data-en="Stories people understand and remember">قصص تُفهم وتبقى في الذاكرة</h2><p class="lead rv" data-c="work.lead" data-en="Concept scenes we designed to show our style.">مشاهد تصوّرية صممناها لتعرض أسلوبنا.</p>
 <div class="stage rv" id="stage"><div class="tx"><div class="sw" id="sw"></div><div class="nv"><span class="mono" id="ct"></span><button class="rb" id="pv" type="button" data-al="السابق|Previous" aria-label="السابق"><svg class="i" viewBox="0 0 24 24"><path d="M14 6L8 12L14 18"/></svg></button><button class="rb" id="ps" type="button" data-al="إيقاف التبديل التلقائي|Pause autoplay" aria-label="إيقاف التبديل التلقائي" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path id="pp" d="M9 6V18M15 6V18"/></svg></button><button class="rb" id="nx" type="button" data-al="التالي|Next" aria-label="التالي"><svg class="i" viewBox="0 0 24 24"><path d="M10 6L16 12L10 18"/></svg></button></div></div><div class="vid" id="vid"></div></div><div class="tabs rv" id="tabs"></div></section>
+<dialog id="pl" data-al="مشغل الفيديو|Video player" aria-label="مشغل الفيديو"><button class="rb" id="px" type="button" data-al="إغلاق|Close" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button><video id="pvid" controls playsinline preload="none"></video></dialog>
 
 <style>
 #sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px;align-items:start}
@@ -161,11 +165,14 @@ const serv=()=>{const o=A('#sv details').map(d=>d.open);$('sv').innerHTML=V.map(
 const code=s=>[s/3600,s/60%60,s%60,s%1*25].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
 const run=v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
 // Featured work
-$('vid').innerHTML=W.map(w=>`<video ${w.video?`src="${esc(w.video)}"`:""} poster="${esc(w.poster)}" ${w.vertical?'style="object-fit:contain"':""} muted loop playsinline preload="metadata"></video>`).join('');
-const vs=A('#vid video'),LEN=5;let q=0,hold=calm,vis=false;
-const label=()=>{const w=W[cur];if(!w)return;$('sw').innerHTML=[`<span class="k" style="--i:0;display:block">${T(M[w.type==='m'?1:0])}</span>`,`<h3 style="--i:1">${H(w.title)}</h3>`,`<p style="--i:2">${H(w.desc)}</p>`].join('');$('ct').textContent=`${cur+1} / ${W.length}`};
-const show=i=>{const o=cur;cur=(i+W.length)%(W.length||1)||0;q=0;vs.forEach((v,j)=>{v.classList.toggle('was',j===o&&o!==cur);v.classList.toggle('on',j===cur);if(j===cur&&vis&&!calm)run(v);else if(j!==o)v.pause()});A('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));label()};
+$('vid').innerHTML=W.map(w=>w.vertical?`<div class="bk"></div>`:'').join('')+W.map(w=>`<video ${w.video?`src="${esc(w.video)}"`:""} poster="${esc(w.poster)}" ${w.vertical?'class="tall"':""} muted loop playsinline preload="metadata"></video>`).join('');
+const vs=A('#vid video'),LEN=5,bk=A('#vid .bk'),tl=W.map((w,i)=>w.vertical?i:-1).filter(i=>i>=0);bk.forEach((b,j)=>b.style.backgroundImage=`url("${encodeURI(W[tl[j]].poster)}")`);const pl=$('pl'),pz=$('pvid');let q=0,hold=calm,vis=false;
+const label=()=>{const w=W[cur];if(!w)return;$('sw').innerHTML=[`<span class="k" style="--i:0;display:block">${T(M[w.type==='m'?1:0])}</span>`,`<h3 style="--i:1">${H(w.title)}</h3>`,`<p style="--i:2">${H(w.desc)}</p>`,w.vertical&&w.video?`<button class="full" type="button" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>${en?'Watch with sound':'شاهد مع الصوت'}</button>`:''].join('');$('ct').textContent=`${cur+1} / ${W.length}`};
+const show=i=>{const o=cur;cur=(i+W.length)%(W.length||1)||0;q=0;vs.forEach((v,j)=>{v.classList.toggle('was',j===o&&o!==cur);v.classList.toggle('on',j===cur);if(j===cur&&vis&&!calm)run(v);else if(j!==o)v.pause()});bk.forEach((b,j)=>b.classList.toggle('on',tl[j]===cur));A('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));label()};
 const tabs=()=>{$('tabs').innerHTML=W.map((w,i)=>`<button type="button" id="t${i}" aria-label="${H(w.title)}"><img src="${esc(w.poster)}" alt=""></button>`).join('');A('#tabs button').forEach((b,i)=>b.onclick=()=>show(i));show(cur)};
+// Full player with sound for vertical reels
+$('sw').onclick=e=>{const w=W[cur];if(!e.target.closest('.full'))return;pz.poster=w.poster;pz.src=w.video;pz.muted=false;vs[cur].pause();pl.showModal();const p=pz.play();if(p)p.catch(()=>{})};
+$('px').onclick=()=>pl.close();pl.onclick=e=>{if(e.target===pl)pl.close()};pl.addEventListener('close',()=>{pz.pause();pz.removeAttribute('src');pz.load();if(vis&&!calm)run(vs[cur])});
 $('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);
 const holdUI=()=>{$('pp').setAttribute('d',hold?'M8 5L18 12L8 19Z':'M9 6V18M15 6V18');$('ps').setAttribute('aria-pressed',hold)};
 $('ps').onclick=()=>{hold=!hold;holdUI()};holdUI();
@@ -197,7 +204,7 @@ const big=document.querySelector('.big');big.addEventListener('pointermove',e=>{
 const P=A('#tl>div');let last=0;
 const loop=ms=>{const s=ms/1000,dt=Math.min(.1,s-last);last=s;$('tc').textContent=code(s);
  if(scrollY<innerHeight){const u=(s/4.2)%2,sway=(u<1?u:2-u)*(N-1.001);at+=((aim===null?sway:Math.max(0,Math.min(N-1.001,aim)))-at)*Math.min(1,dt*7);cam(at);cv.style.transform=`translateY(${Math.sin(s*1.3)*7+scrollY*.12}px)`}
- if(vis&&!hold&&W.length>1){q+=dt/LEN;if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
+ if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
  if(!S.paused)$('rc').textContent=code(S.currentTime);
  const x=s/9%1,n=Math.floor(x*4),w=$('tl').clientWidth-44;P.forEach((p,i)=>p.classList.toggle('now',i===n));$('hd').style.transform=`translateX(${(document.documentElement.dir==='rtl'?-1:1)*(22+x*w)}px)`;
  requestAnimationFrame(loop)};

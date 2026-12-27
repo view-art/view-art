@@ -44,6 +44,20 @@ window.VA={
    {
     "type": "m",
     "title": [
+     "حضور طبي يليق باختصاصكم",
+     "A medical presence worthy of your specialty"
+    ],
+    "desc": [
+     "محتوى طبي احترافي للعيادات والمراكز الطبية والصيدليات، من الفكرة إلى التصوير والإخراج والمونتاج.",
+     "Professional medical content for clinics, medical centres and pharmacies, from the idea to filming, directing and editing."
+    ],
+    "video": "media/viewart-intro.mp4",
+    "poster": "media/viewart-intro.jpg",
+    "vertical": true
+   },
+   {
+    "type": "m",
+    "title": [
      "دواؤك بأمان",
      "Your medicine, safely"
     ],
@@ -131,8 +145,8 @@ window.VA={
    "Stories people understand and remember"
   ],
   "lead": [
-   "مشاهد تصوّرية صممناها لتعرض أسلوبنا.",
-   "Concept scenes we designed to show our style."
+   "ريلز من إنتاجنا، ومشاهد تصوّرية صممناها لتعرض أسلوبنا.",
+   "A reel we produced, and concept scenes we designed to show our style."
   ]
  },
  "services": {
