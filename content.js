@@ -299,7 +299,7 @@ window.VA={
  },
  "contact": {
   "whatsapp": "",
-  "instagram": "",
+  "instagram": "viewart.ad",
   "email": "",
   "city": [
    "",
