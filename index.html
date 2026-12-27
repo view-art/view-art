@@ -49,7 +49,7 @@ header::after{content:"";position:absolute;bottom:-1px;left:36px;right:36px;heig
 .big .bg::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#0000,#02283f73)}
 .big .bg i{position:absolute;border-radius:50%;background:#bfe6f1;opacity:.14;animation:fl 11s ease-in-out infinite alternate}@keyframes fl{to{transform:translate(70px,-90px) scale(1.35)}}
 .big .bg::before{content:"";position:absolute;inset:-40% auto -40% -40%;width:34%;background:linear-gradient(90deg,#fff0,#e6f8ff2e,#fff0);transform:rotate(18deg);animation:sw 7s 2.4s ease-in-out infinite}@keyframes sw{55%,to{left:130%}}
-.big canvas{position:absolute;inset-inline-end:0;bottom:6%;height:92%;width:auto;max-width:none}
+.big canvas{position:absolute;inset-inline-end:0;top:0;height:100%;width:56%;opacity:0;transition:opacity 1s}.big canvas.ok{opacity:1}.big.flat canvas{opacity:1;background:url(media/logo.png) center/62% no-repeat}
 .big .t{position:absolute;inset-inline-start:clamp(24px,4vw,52px);top:clamp(28px,5vw,60px);color:#fff;width:min(50%,560px)}
 .big h1{font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.25}.js .big h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.2em;margin-bottom:-.2em}.js .big h1 .w i{display:inline-block;font-style:normal;animation:hi .9s calc(1.75s + var(--i)*90ms) cubic-bezier(.16,1,.3,1) both}@keyframes hi{from{transform:translateY(120%) rotate(6deg)}}.js .big .t p{animation:fi .9s 2.35s both}@keyframes fi{from{opacity:0;transform:translateY(16px)}}.big .t p{color:#fff;font-size:clamp(16px,1.6vw,20px);font-weight:600;margin-top:16px}
 .soc{position:absolute;inset-inline-end:0;bottom:0;display:flex;gap:10px;padding:14px 0 0;padding-inline-start:14px;background:var(--bg);border-start-start-radius:32px}
@@ -62,15 +62,14 @@ header::after{content:"";position:absolute;bottom:-1px;left:36px;right:36px;heig
 .wr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wr::after{content:"";position:absolute;inset:0;background:linear-gradient(#0002 40%,#000c)}.wr span{position:absolute;z-index:1;inset-inline-start:24px;bottom:18px;font:600 19px "IBM Plex Sans Arabic",sans-serif}
 .pl{z-index:1;width:76px;height:76px;border-radius:50%;background:var(--hot);color:var(--on);display:grid;place-items:center;border:0;transition:transform .3s}.pl::before{content:"";position:absolute;width:inherit;height:inherit;border-radius:50%;border:2px solid var(--hot);animation:ring 2.2s ease-out infinite}@keyframes ring{to{transform:scale(1.8);opacity:0}}.pl svg{width:28px;height:28px;fill:currentColor}.wr:hover .pl,.pl:hover{transform:scale(1.08)}
 .s2{grid-column:span 2}.st{position:relative;overflow:hidden}.st svg{position:absolute;inset-inline-end:0;bottom:0;width:46%;height:100%;color:var(--hot)}.ecg{stroke-dasharray:60 240;animation:ec 2.4s linear infinite}@keyframes ec{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}.wv rect{transform-origin:0 40px;animation:wv 1.1s ease-in-out infinite alternate}@keyframes wv{from{transform:scaleY(.22)}}
-@media(max-width:680px){.hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.big{height:520px}.big h1{font-size:30px}.big .bg{border-radius:30px}.big .t{width:auto;inset-inline-end:24px}.big canvas{height:50%;bottom:13%;inset-inline-end:3%}.s2{grid-column:span 1}.wr{grid-column:2;grid-row:2/4;min-height:230px}.st{padding:16px 18px 44px}.st svg{width:100%;height:42px}.wr span{inset-inline-start:18px}}
-@media(max-width:380px){.big canvas{height:43%;bottom:16%}}
+@media(max-width:680px){.hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.big{height:520px}.big h1{font-size:30px}.big .bg{border-radius:30px}.big .t{width:auto;inset-inline-end:24px}.big canvas{height:66%;width:100%;top:24%}.s2{grid-column:span 1}.wr{grid-column:2;grid-row:2/4;min-height:230px}.st{padding:16px 18px 44px}.st svg{width:100%;height:42px}.wr span{inset-inline-start:18px}}
 </style>
 <header><a class="logo" href="#top"><svg width="46" height="38" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path d="M2 10V2H10M36 2H44V10M44 28V36H36M10 36H2V28" stroke="#56b0c9" stroke-width="2.4"/><path d="M8 19Q23 1 38 19Q23 37 8 19Z" stroke="#f3f9fb" stroke-width="2.6"/><path d="M23 13V25M17 19H29" stroke="#56b0c9" stroke-width="3.4"/></svg><span><b>View Art</b><span class="mono" id="tc">00:00:00:00</span></span></a>
 <button class="rb" id="lang" type="button" aria-label="English" lang="en">EN</button>
 <a class="rb" href="#contact" data-al="مشروعك القادم|Your next project" aria-label="مشروعك القادم"><svg class="i" viewBox="0 0 24 24"><path d="M4 5H20V16H11L6 20V16H4Z"/></svg></a></header>
 <main id="top">
 <div class="hero">
-<div class="big"><div class="bg"><i style="width:120px;height:120px;left:12%;top:60%"></i><i style="width:56px;height:56px;left:46%;top:18%;animation-duration:7s"></i><i style="width:190px;height:190px;left:74%;top:64%;animation-duration:15s"></i><i style="width:34px;height:34px;left:62%;top:70%;animation-duration:6s"></i></div><canvas id="cam" width="632" height="486" role="img" data-al="كاميرا سينمائية تدور|A cinema camera turning" aria-label="كاميرا سينمائية تدور"></canvas>
+<div class="big"><div class="bg"><i style="width:120px;height:120px;left:12%;top:60%"></i><i style="width:56px;height:56px;left:46%;top:18%;animation-duration:7s"></i><i style="width:190px;height:190px;left:74%;top:64%;animation-duration:15s"></i><i style="width:34px;height:34px;left:62%;top:70%;animation-duration:6s"></i></div><canvas id="cam" role="img" data-al="كاميرا تدور حول شعار View Art وتصوّره|A camera circling and filming the View Art logo" aria-label="كاميرا تدور حول شعار View Art وتصوّره"></canvas>
 <div class="t"><h1 data-c="hero.title" data-en="Your content, taken to a professional level">ننقل محتواك إلى المستوى الاحترافي</h1><p data-c="hero.sub" data-en="Medical content and advertising">صناعة المحتوى الطبي والإعلانات</p></div>
 <div class="soc"><a href="#reel" data-al="شاهد اللقطات|Watch the shots" aria-label="شاهد اللقطات"><svg class="i" viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z"/></svg></a><a href="#work" data-al="الأعمال|Work" aria-label="الأعمال"><svg class="i" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 10H20.500M9 5V10M15 5V10"/></svg></a></div></div>
 <div class="st s2 rv"><b data-c="cards.m.t" data-en="Medical">طبي</b><span data-c="cards.m.d" data-en="Doctors, clinics, centres">أطباء وعيادات ومراكز</span><svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path id="e1" opacity=".22" d="M0 42H60L70 30L80 42H92L102 8L114 74L124 42H138L148 32L158 42H200"/><path class="ecg" pathLength="300" d="M0 42H60L70 30L80 42H92L102 8L114 74L124 42H138L148 32L158 42H200"/></svg></div>
@@ -195,24 +194,18 @@ let dk=0;const D=A('.dock a:not(.plus)'),move=()=>{const a=D[dk],i=$('ind');i.st
 const secs=D.map((a,i)=>i?document.querySelector(a.getAttribute('href')):null);
 const scroll=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;document.querySelector('header').style.setProperty('--p',m>0?scrollY/m:0);let k=0,b=-1e9;secs.forEach((s,i)=>{if(!s)return;const t=s.getBoundingClientRect().top;if(t<innerHeight*.45&&t>b){b=t;k=i}});if(k!==dk){dk=k;D.forEach((a,i)=>a.classList.toggle('on',i===k));move()}};
 addEventListener('resize',move);
-// Turning camera: frames drawn to a canvas, swaying by itself and following the pointer
-const N=45,cv=$('cam'),cx=cv.getContext('2d'),sh=new Image();sh.src='cam.webp';let up=false;
-sh.decode().then(()=>up=true).catch(()=>sh.onload=()=>up=true);
-const put=i=>cx.drawImage(sh,i%5*632,Math.floor(i/5)*486,632,486,0,0,632,486);let at=N*.5,aim=null,drawn=-1;
-const cam=f=>{const i=Math.floor(f),k=f-i;if(!up||Math.abs(drawn-f)<.02)return;drawn=f;cx.clearRect(0,0,632,486);cx.globalAlpha=1;put(i);if(k>.03&&i+1<N){cx.globalAlpha=k;put(i+1)}};
-const big=document.querySelector('.big');big.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=big.getBoundingClientRect();aim=(e.clientX-b.left)/b.width*(N-1)});big.addEventListener('pointerleave',()=>aim=null);
 const P=A('#tl>div');let last=0;
 const loop=ms=>{const s=ms/1000,dt=Math.min(.1,s-last);last=s;$('tc').textContent=code(s);
- if(scrollY<innerHeight){const u=(s/4.2)%2,sway=(u<1?u:2-u)*(N-1.001);at+=((aim===null?sway:Math.max(0,Math.min(N-1.001,aim)))-at)*Math.min(1,dt*7);cam(at);cv.style.transform=`translateY(${Math.sin(s*1.3)*7+scrollY*.12}px)`}
  if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
  if(!S.paused)$('rc').textContent=code(S.currentTime);
  const x=s/9%1,n=Math.floor(x*4),w=$('tl').clientWidth-44;P.forEach((p,i)=>p.classList.toggle('now',i===n));$('hd').style.transform=`translateX(${(document.documentElement.dir==='rtl'?-1:1)*(22+x*w)}px)`;
  requestAnimationFrame(loop)};
-if(calm){const m=Math.floor(N/2);sh.decode().then(()=>{up=true;cam(m)}).catch(()=>{})}else requestAnimationFrame(loop);
+if(!calm)requestAnimationFrame(loop);
 // Cards lean towards the pointer
 if(!calm)A('.st,.wr,#vid').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transition='transform .15s';c.style.transform=`perspective(800px) rotateY(${x*9}deg) rotateX(${-y*9}deg) scale(1.015)`});c.addEventListener('pointerleave',()=>{c.style.transition='transform .6s';c.style.transform=''})});
 addEventListener('scroll',scroll,{passive:true});lang();scroll();
 })();
 </script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>
