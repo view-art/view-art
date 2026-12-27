@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة التحكم</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121110;--card:#1d1b1a;--in:#2a2725;--ink:#f6f1ec;--dim:#b3aba5;--hot:#ff5a36;--on:#1f0a04;--line:#ffffff24}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;margin:0;line-height:1.4}h1{font-size:20px}h2{font-size:26px;font-weight:800}h3{font-size:18px}p{margin:0;color:var(--dim)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.b{min-height:46px;padding:6px 20px;border-radius:99px;border:1px solid var(--line);background:var(--in);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}.b:hover{border-color:#ffffff66}.b.p{background:var(--hot);color:var(--on);border-color:var(--hot)}.b.sm{min-height:44px;padding:4px 14px;font-size:15px}.b.dg{color:#ff9d86}.b:disabled{opacity:.45;cursor:default}
+header{position:sticky;top:0;z-index:5;background:#121110f5;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin-inline-end:auto}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 18px 0;max-width:1000px;margin:auto}nav button{flex:none;min-height:46px;padding:4px 18px;border-radius:99px;border:0;background:none;color:var(--dim);font-weight:600}nav button[aria-current=page]{background:var(--in);color:#fff}
+main{max-width:1000px;margin:auto;padding:22px 18px;display:grid;gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:15px;color:var(--dim);align-content:start}input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--in);color:var(--ink);padding:10px 14px;font-size:16px}textarea{min-height:84px;resize:vertical}
+label.ck{display:flex;align-items:center;gap:10px;color:var(--ink);min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot)}
+.it{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px}.it>div{display:grid;gap:14px;align-content:start}.th{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#000;position:relative}.th video,.th img{width:100%;height:100%;object-fit:contain;display:block}
+.hint{font-size:14px}.new{font-size:14px;color:var(--hot);font-weight:600}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label.b{color:inherit;font-size:15px}label.b:focus-within{outline:2px solid var(--hot);outline-offset:2px}
+.bar{position:fixed;z-index:6;inset:auto 0 0;background:#1d1b1af7;border-top:1px solid var(--line);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#msg{margin-inline-end:auto;font-size:15px;color:var(--ink)}#msg.e{color:#ff9d86}#msg.k{color:#8fe0b0}
+ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}a{color:#ff9d86}code{direction:ltr;unicode-bidi:isolate;background:var(--in);padding:1px 7px;border-radius:6px}
+dialog{width:min(1200px,96vw);height:92vh;max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:24px;background:#000;overflow:hidden;color:var(--ink)}dialog[open]{display:grid;grid-template-rows:auto 1fr}dialog::backdrop{background:#000b}dialog .row{padding:10px 14px;background:var(--card)}dialog .row span{margin-inline-end:auto}#fr{border:0;height:100%;width:100%;margin:auto;transition:width .3s;background:#121110}#fr.ph{width:390px}
+@media(max-width:640px){.two,.it{grid-template-columns:minmax(0,1fr)}.c{padding:16px}#msg{width:100%}.bar .b{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>لوحة تحكم <bdi id="nm"></bdi></h1><button class="b sm" id="pv" type="button">معاينة</button><a class="b sm" href="../index.html" target="_blank">فتح الموقع</a></header>
+<nav id="nav" aria-label="أقسام اللوحة"></nav>
+<main id="m"></main>
+<div class="bar"><span id="msg" role="status">لا توجد تعديلات</span><button class="b" id="zip" type="button">تنزيل نسخة محدثة</button><button class="b p" id="pub" type="button">نشر على الموقع</button></div>
+<dialog id="dlg" aria-label="معاينة الموقع"><div class="row"><span>معاينة قبل النشر</span><button class="b sm" id="vd" type="button">كمبيوتر</button><button class="b sm" id="vp" type="button">جوال</button><button class="b sm p" id="vx" type="button">إغلاق</button></div><iframe id="fr" title="معاينة الموقع"></iframe></dialog>
+<script src="../content.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clone=x=>JSON.parse(JSON.stringify(x)),get=(p,o=D)=>p.split('.').reduce((a,k)=>a?.[k],o),set=(p,v)=>{const k=p.split('.'),l=k.pop();get(k.join('.')||'x',k.length?D:{x:D})[l]=v};
+let D=clone(window.VA),base=clone(D),dirty=false,busy=false,tab='work',baseSha=null;
+const files=new Map(),url=p=>p?(files.has(p)?files.get(p).url:'../'+p):'';   // new uploads, path -> {blob,url}
+const say=(t,c='')=>{$('msg').textContent=t;$('msg').className=c};
+const touch=()=>{dirty=true;say('تعديلات غير منشورة')};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+// ---- settings kept in this browser only
+const store=k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch(e){return''}};
+const G={repo:store('va-repo'),branch:store('va-branch')||'main',token:store('va-token')};
+// ---- form pieces
+const inp=(p,l,o={})=>`<label>${l}${o.area?`<textarea data-p="${p}" dir="${o.dir||'auto'}">${esc(get(p))}</textarea>`:`<input data-p="${p}" type="${o.type||'text'}" dir="${o.dir||'auto'}" value="${esc(get(p))}" placeholder="${esc(o.ph||'')}">`}</label>`;
+const pair=(p,l,area)=>`<div class="two">${inp(p+'.0',l+' بالعربية',{area,dir:'rtl'})}${inp(p+'.1',l+' بالإنجليزية',{area,dir:'ltr'})}</div>`;
+const card=(t,b,h='')=>`<section class="c"><div><h3>${t}</h3>${h?`<p class="hint">${h}</p>`:''}</div>${b}</section>`;
+const up=(act,l,acc)=>`<label class="b sm">${l}<input type="file" data-u="${act}" accept="${acc}"></label>`;
+const tools=(k,i,n,del)=>`<div class="row"><button class="b sm" type="button" data-a="up" data-k="${k}" data-i="${i}" ${i?'':'disabled'}>تقديم</button><button class="b sm" type="button" data-a="dn" data-k="${k}" data-i="${i}" ${i<n-1?'':'disabled'}>تأخير</button><button class="b sm dg" type="button" data-a="rm" data-k="${k}" data-i="${i}">${del}</button></div>`;
+const media=(v,p)=>v?`<video src="${esc(url(v))}" poster="${esc(url(p))}" controls muted playsinline preload="none"></video>`:p?`<img src="${esc(url(p))}" alt="">`:'';
+const isNew=(...p)=>p.some(x=>files.has(x)&&!files.get(x).done)?'<span class="new">ملف جديد لم يُنشر بعد</span>':'';
+const VID='video/mp4,video/quicktime,video/webm',IMG='image/*';
+const icons={video:'كاميرا فيديو',film:'فيلم',pulse:'نبض طبي',box:'منتج',clinic:'عيادة',motion:'حركة',phone:'جوال',megaphone:'حملة'};
+const T={
+work:['الأعمال',()=>`<div class="row"><h2 style="margin-inline-end:auto">الأعمال</h2><button class="b p" type="button" data-a="addw">إضافة عمل</button></div>`+card('عنوان القسم',pair('work.title','العنوان')+pair('work.lead','الوصف',1),'إذا أضفت مشاريع حقيقية، عدّل الوصف لأنه يقول حالياً إنها مشاهد تصوّرية.')+D.work.items.map((w,i)=>`<section class="c"><div class="it"><div><div class="th">${media(w.video,w.poster)}</div>${isNew(w.video,w.poster)}<div class="row">${up('w.v.'+i,'رفع فيديو',VID)}${up('w.p.'+i,'رفع صورة',IMG)}</div></div><div>${pair(`work.items.${i}.title`,'اسم العمل')}${pair(`work.items.${i}.desc`,'وصف قصير')}<div class="two"><label>النوع<select data-p="work.items.${i}.type"><option value="m" ${w.type==='m'?'selected':''}>طبي</option><option value="a" ${w.type==='a'?'selected':''}>إعلان</option></select></label><label class="ck"><input type="checkbox" data-p="work.items.${i}.vertical" ${w.vertical?'checked':''}>عمودي (ريلز)، يظهر كاملاً بدون قص</label></div>${tools('work',i,D.work.items.length,'حذف العمل')}</div></div></section>`).join('')],
+text:['الواجهة والنصوص',()=>`<h2>الواجهة والنصوص</h2>`+card('الاسم والشعار',inp('brand.name','اسم الشركة')+`<div class="row">${D.brand.logo?`<img src="${esc(url(D.brand.logo))}" alt="الشعار الحالي" style="height:56px;max-width:160px;object-fit:contain">`:''}${up('logo','رفع شعار',IMG)}${D.brand.logo?'<button class="b sm dg" type="button" data-a="nologo">حذف الشعار</button>':''}</div>`,'الأفضل شعار فاتح بصيغة PNG بخلفية شفافة، لأن الموقع داكن.')+card('الواجهة',pair('hero.title','العنوان الكبير',1)+pair('hero.sub','السطر الصغير'))+card('البطاقات',pair('cards.m.t','البطاقة الأولى')+pair('cards.m.d','وصفها')+pair('cards.a.t','البطاقة الثانية')+pair('cards.a.d','وصفها'))+card('مراحل العمل',pair('process.title','عنوان القسم')+[0,1,2,3].map(i=>pair(`process.steps.${i}.title`,'المرحلة '+(i+1))+pair(`process.steps.${i}.desc`,'شرحها',1)).join(''))+card('آخر الصفحة',pair('contact.title','العنوان')+pair('contact.lead','الوصف',1)+pair('footer','السطر الأخير'))],
+reel:['العرض الرئيسي',()=>`<h2>العرض الرئيسي</h2>`+card('الفيديو الكبير',`<div class="th" style="aspect-ratio:2.2">${media(D.reel.video,D.reel.poster)}</div>${isNew(D.reel.video)}<div class="row">${up('reel',' رفع فيديو',VID)}</div>`+pair('reel.title','عنوان القسم')+pair('reel.label','النص فوق الفيديو'),'أفضل ما لديك في 20 إلى 60 ثانية، بشكل أفقي.')+card('بطاقة الفيديو الصغيرة في أعلى الصفحة',`<div class="it"><div class="th">${media(D.reel.cardVideo,D.reel.cardPoster)}</div><div>${isNew(D.reel.cardVideo)}<div class="row">${up('card','رفع فيديو',VID)}</div></div></div>`+pair('cards.watch','النص عليها'))],
+serv:['الخدمات',()=>`<div class="row"><h2 style="margin-inline-end:auto">الخدمات</h2><button class="b p" type="button" data-a="adds">إضافة خدمة</button></div>`+card('عنوان القسم',pair('services.title','العنوان')+pair('services.lead','الوصف'))+D.services.items.map((v,i)=>`<section class="c">${pair(`services.items.${i}.title`,'الخدمة')}${pair(`services.items.${i}.desc`,'شرحها',1)}<div class="two"><label>الأيقونة<select data-p="services.items.${i}.icon">${Object.entries(icons).map(([k,l])=>`<option value="${k}" ${k===v.icon?'selected':''}>${l}</option>`).join('')}</select></label></div>${tools('services',i,D.services.items.length,'حذف الخدمة')}</section>`).join('')],
+cont:['التواصل',()=>`<h2>التواصل</h2>`+card('بيانات التواصل',`<div class="two">${inp('contact.whatsapp','رقم الواتساب',{type:'tel',dir:'ltr',ph:'07xx xxx xxxx'})}${inp('contact.instagram','حساب إنستغرام',{dir:'ltr',ph:'viewart'})}${inp('contact.email','البريد الإلكتروني',{type:'email',dir:'ltr',ph:'name@example.com'})}</div>`+pair('contact.city','المدينة'),'كل خانة تملؤها تظهر كزر في الموقع. الخانة الفارغة لا تظهر.')],
+link:['الربط والنشر',()=>`<h2>الربط والنشر</h2>`+card('الربط مع GitHub',`<div class="two"><label>اسم المستودع<input id="g-repo" dir="ltr" value="${esc(G.repo)}" placeholder="username/view-art" autocapitalize="off" spellcheck="false"></label><label>الفرع<input id="g-br" dir="ltr" value="${esc(G.branch)}"></label></div><label>مفتاح الوصول<input id="g-tok" type="password" dir="ltr" value="${esc(G.token)}" autocomplete="off" placeholder="github_pat_"></label><label class="ck"><input type="checkbox" id="g-rem" ${(()=>{try{return localStorage.getItem('va-token')}catch(e){}})()?'checked':''}>تذكّرني على هذا الجهاز</label><div class="row"><button class="b p" type="button" data-a="conn">ربط واختبار</button><button class="b dg" type="button" data-a="out">خروج من هذا الجهاز</button></div>`,'المفتاح يُحفظ في متصفحك فقط، ويُرسل إلى GitHub فقط. لا تستخدم "تذكّرني" على جهاز مشترك.')+card('إعداد الربط لأول مرة',`<ol><li>سجّل حساباً في <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a>، ثم أنشئ مستودعاً جديداً من <a href="https://github.com/new" target="_blank" rel="noopener">هنا</a> باسم <code>view-art</code> واختر <code>Private</code>.</li><li>في صفحة المستودع اضغط <code>uploading an existing file</code>، واسحب محتويات مجلد الموقع كلها، ثم <code>Commit changes</code>.</li><li>في Netlify اختر إضافة مشروع من GitHub، وحدد المستودع. اترك أمر البناء فارغاً ومجلد النشر <code>/</code>.</li><li>أنشئ مفتاحاً من <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة المفاتيح</a>: اختر <code>Only select repositories</code> وحدد هذا المستودع فقط، ثم من الصلاحيات <code>Contents</code> اختر <code>Read and write</code>.</li><li>انسخ المفتاح إلى الخانة أعلاه واضغط "ربط واختبار".</li></ol>`,'مرة واحدة فقط. بعدها يكفي زر "نشر على الموقع".')+card('بدون GitHub','<p>عدّل ما تريد، واضغط "تنزيل نسخة محدثة"، ثم فك ضغط الملف واسحب المجلد إلى صفحة Deploys في مشروعك على Netlify.</p>')]
+};
+const draw=()=>{$('nm').textContent=D.brand.name;$('nav').innerHTML=Object.entries(T).map(([k,v])=>`<button type="button" data-t="${k}" ${k===tab?'aria-current="page"':''}>${v[0]}</button>`).join('');$('m').innerHTML=T[tab][1]()};
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw();scrollTo(0,0)}};
+$('m').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;set(p,e.target.type==='checkbox'?e.target.checked:e.target.value);if(p==='brand.name')$('nm').textContent=D.brand.name;touch()});
+// ---- media
+const MAX=40e6,id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const keep=(blob,ext)=>{const p=`media/${id()}.${ext}`;files.set(p,{blob,url:URL.createObjectURL(blob)});return p};
+const canv=(src,w,h,max,type)=>new Promise((ok,no)=>{const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(Error('تعذر تجهيز الصورة')),type,.86)});
+const image=async(f,max=1600,png)=>{if(png&&f.type==='image/svg+xml')return keep(f,'svg');let b;try{b=await createImageBitmap(f)}catch(e){throw Error('المتصفح لا يستطيع قراءة هذه الصورة. احفظها بصيغة JPG أو PNG.')}return keep(await canv(b,b.width,b.height,max,png?'image/png':'image/jpeg'),png?'png':'jpg')};
+const video=f=>new Promise((ok,no)=>{if(f.size>MAX)return no(Error(`حجم الفيديو ${Math.round(f.size/1e6)} ميغابايت، والحد 40. اضغطه أو قصّره ثم أعد رفعه.`));
+ const v=document.createElement('video'),u=URL.createObjectURL(f);let done=false;const end=(fn,x)=>{if(done)return;done=true;clearTimeout(t);fn(x)};const t=setTimeout(()=>end(no,Error('استغرقت قراءة الفيديو وقتاً طويلاً. جرّب ملف MP4.')),20000);
+ v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=()=>end(no,Error('هذا الفيديو لا يعمل في المتصفح. حوّله إلى MP4 بترميز H.264.'));
+ v.onloadeddata=()=>{if(!v.videoWidth)return v.onerror();v.currentTime=Math.min(.6,(v.duration||1)/3)};
+ v.onseeked=async()=>{try{const b=await canv(v,v.videoWidth,v.videoHeight,1200,'image/jpeg');const ext=f.type==='video/webm'?'webm':f.type==='video/quicktime'?'mov':'mp4';end(ok,{video:keep(f,ext),poster:keep(b,'jpg'),vertical:v.videoHeight>v.videoWidth,mb:f.size/1e6,mov:ext==='mov'})}catch(e){end(no,e)}};v.src=u});
+$('m').addEventListener('change',async e=>{const a=e.target.dataset.u,f=e.target.files?.[0];if(!a||!f)return;say('جاري تجهيز الملف...');
+ try{const [k,t,i]=a.split('.');let r;
+ if(k==='logo')D.brand.logo=await image(f,500,true);
+ else if(k==='w'&&t==='p')Object.assign(D.work.items[i],{poster:await image(f),video:''});
+ else{r=await video(f);if(k==='w')Object.assign(D.work.items[i],{video:r.video,poster:r.poster,vertical:r.vertical});if(k==='reel')Object.assign(D.reel,{video:r.video,poster:r.poster});if(k==='card')Object.assign(D.reel,{cardVideo:r.video,cardPoster:r.poster})}
+ touch();draw();if(r?.mov)say('تم، لكن صيغة MOV لا تعمل على كل الأجهزة. الأفضل MP4.','e');else if(r?.mb>12)say(`تم، لكن الفيديو ${Math.round(r.mb)} ميغابايت وسيبطئ الموقع على الجوال.`,'e')
+ }catch(x){say(x.message,'e')}e.target.value=''});
+$('m').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,L=b.dataset.k&&D[b.dataset.k].items;
+ if(a==='conn')return connect();if(a==='out')return logout();
+ if(a==='addw')D.work.items.unshift({type:'m',title:['عمل جديد',''],desc:['',''],video:'',poster:D.reel.cardPoster,vertical:false});
+ if(a==='adds')D.services.items.push({icon:'video',title:['خدمة جديدة',''],desc:['','']});
+ if(a==='nologo')D.brand.logo='';
+ if(a==='rm'){if(!confirm(`حذف "${L[i].title[0]}"؟`))return;L.splice(i,1)}
+ if(a==='up'||a==='dn'){const j=i+(a==='up'?-1:1);[L[i],L[j]]=[L[j],L[i]]}
+ touch();draw()});
+// ---- preview: the site itself, fed with the unsaved draft
+window.vaDraft=()=>{const c=clone(D),u=p=>files.has(p)?files.get(p).url:p;c.brand.logo=u(c.brand.logo);c.work.items.forEach(w=>{w.video=u(w.video);w.poster=u(w.poster)});['video','poster','cardVideo','cardPoster'].forEach(k=>c.reel[k]=u(c.reel[k]));return c};
+$('pv').onclick=()=>{$('fr').src='../index.html?'+Date.now()+'#preview';$('dlg').showModal()};$('vx').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>$('fr').src='about:blank');$('vp').onclick=()=>$('fr').classList.add('ph');$('vd').onclick=()=>$('fr').classList.remove('ph');
+// ---- output
+const used=c=>[c.brand.logo,...c.work.items.flatMap(w=>[w.video,w.poster]),c.reel.video,c.reel.poster,c.reel.cardVideo,c.reel.cardPoster].filter(Boolean);
+const js=()=>'window.VA='+JSON.stringify(D,null,1).replace(/</g,'\\u003c')+';\n';
+const gh=async(p,o={})=>{let r;try{r=await fetch('https://api.github.com/repos/'+G.repo+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}})}catch(e){throw Error('لا يوجد اتصال مع GitHub. تحقق من الإنترنت.')}
+ if(!r.ok)throw Error({401:'المفتاح غير صحيح أو منتهي. أنشئ مفتاحاً جديداً.',403:'المفتاح لا يملك صلاحية الكتابة. اختر Contents ثم Read and write.',404:'لم أجد المستودع أو الفرع، أو أن المفتاح لا يشمله.',409:'تغيّر الموقع أثناء النشر. أعد المحاولة.',422:'تغيّر الموقع أثناء النشر. أعد المحاولة.'}[r.status]||'خطأ من GitHub رقم '+r.status);return r.json()};
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const remote=async()=>{const f=await gh(`/contents/content.js?ref=${encodeURIComponent(G.branch)}`);return{sha:f.sha,data:JSON.parse(dec(f.content).replace(/^\s*window\.VA\s*=\s*/,'').replace(/;\s*$/,''))}};
+async function connect(){const o={...G};G.repo=$('g-repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/(\.git)?\/*$/,'');G.branch=$('g-br').value.trim()||'main';G.token=$('g-tok').value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(G.repo)||!G.token)return say('اكتب اسم المستودع بهذا الشكل username/view-art، والمفتاح.','e');
+ say('جاري الربط...');try{const r=await remote();const rem=$('g-rem').checked;try{['va-repo','va-branch','va-token'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)});localStorage.setItem('va-repo',G.repo);localStorage.setItem('va-branch',G.branch);(rem?localStorage:sessionStorage).setItem('va-token',G.token)}catch(e){}
+ baseSha=r.sha;if(!dirty){D=clone(r.data);base=clone(D)}draw();say('تم الربط. يمكنك النشر الآن.','k')}catch(x){Object.assign(G,o);say(x.message,'e')}}
+function logout(){try{['va-repo','va-branch','va-token'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)})}catch(e){}Object.assign(G,{repo:'',branch:'main',token:''});baseSha=null;draw();say('تم الخروج من هذا الجهاز')}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+const lock=v=>{busy=v;$('pub').disabled=$('zip').disabled=v;$('m').inert=v};
+$('pub').onclick=async()=>{if(busy)return;if(!G.token||!G.repo){tab='link';draw();return say('اربط اللوحة أولاً، أو استخدم "تنزيل نسخة محدثة".','e')}if(!dirty)return say('لا توجد تعديلات للنشر');lock(true);
+ try{say('جاري التحقق...');const r=await remote();if(baseSha&&r.sha!==baseSha&&!confirm('الموقع تغيّر من جهاز آخر بعد أن فتحت اللوحة. المتابعة ستستبدل تلك التعديلات. هل تتابع؟')){say('أُلغي النشر. أعد تحميل اللوحة لترى آخر نسخة.','e');return}
+ const B=encodeURIComponent(G.branch),head=(await gh('/git/ref/heads/'+B)).object.sha,tree=(await gh('/git/commits/'+head)).tree.sha,now=used(D),T=[{path:'content.js',mode:'100644',type:'blob',content:js()}],N=now.filter((p,i)=>files.has(p)&&!files.get(p).done&&now.indexOf(p)===i);
+ for(const [i,p] of N.entries()){say(`جاري رفع الملف ${i+1} من ${N.length}...`);T.push({path:p,mode:'100644',type:'blob',sha:(await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(files.get(p).blob),encoding:'base64'})})).sha})}
+ [...new Set(used(r.data))].filter(p=>p.startsWith('media/')&&!now.includes(p)).forEach(p=>T.push({path:p,mode:'100644',type:'blob',sha:null}));
+ say('جاري النشر...');const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:tree,tree:T})}),c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'تحديث من لوحة التحكم',tree:t.sha,parents:[head]})});await gh('/git/refs/heads/'+B,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:false})});
+ baseSha=t.tree?.find(x=>x.path==='content.js')?.sha||null;base=clone(D);dirty=false;N.forEach(p=>files.get(p).done=true);draw();say('تم النشر. يظهر التحديث في الموقع خلال دقيقة تقريباً.','k')}catch(x){say(x.message,'e')}finally{lock(false)}};
+// ---- zip without a library (files are stored, not compressed)
+const crcT=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
+const zip=L=>{const out=[],cd=[];let off=0;const e=new TextEncoder(),d=new Date(),dt=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1;
+ for(const [name,b] of L){const n=e.encode(name),c=crc(b),h=new DataView(new ArrayBuffer(30));[[0,0x04034b50,4],[4,20,2],[6,2048,2],[10,tm,2],[12,dt,2],[14,c,4],[18,b.length,4],[22,b.length,4],[26,n.length,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+ const q=new DataView(new ArrayBuffer(46));[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,2048,2],[12,tm,2],[14,dt,2],[16,c,4],[20,b.length,4],[24,b.length,4],[28,n.length,2],[42,off,4]].forEach(([o,v,s])=>s===4?q.setUint32(o,v,true):q.setUint16(o,v,true));out.push(h.buffer,n,b);cd.push(q.buffer,n);off+=30+n.length+b.length}
+ const sz=cd.reduce((a,x)=>a+x.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,L.length,true);z.setUint16(10,L.length,true);z.setUint32(12,sz,true);z.setUint32(16,off,true);return new Blob([...out,...cd,z.buffer],{type:'application/zip'})};
+$('zip').onclick=async()=>{if(busy)return;lock(true);try{const L=[['content.js',new TextEncoder().encode(js())]],P=[...new Set(['index.html','admin/index.html','icon.svg','cam.webp',...used(D)])];
+ for(const [i,p] of P.entries()){say(`جاري تجهيز ${i+1} من ${P.length}...`);let b;if(files.has(p))b=files.get(p).blob;else{let r;try{r=await fetch('../'+p,{cache:'no-cache'})}catch(e){throw Error('افتح اللوحة من رابط الموقع بعد رفعه، وليس من المجلد على جهازك.')}if(!r.ok)throw Error('لم أجد الملف '+p);b=await r.blob()}L.push([p,new Uint8Array(await b.arrayBuffer())])}
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(L));a.download='view-art-website.zip';a.click();say('تم التنزيل. فك الضغط وارفع المجلد على Netlify.','k')}catch(x){say(x.message,'e')}finally{lock(false)}};
+draw();
+if(G.token&&G.repo){say('جاري تحميل آخر نسخة...');lock(true);remote().then(r=>{baseSha=r.sha;D=clone(r.data);base=clone(D);draw();say('متصل. لا توجد تعديلات.','k')}).catch(x=>say(x.message,'e')).finally(()=>lock(false))}
+}
+</script>
+</body>
+</html>
