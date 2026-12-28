@@ -39,6 +39,16 @@ window.VA={
    "Watch the shots"
   ]
  },
+ "ba": {
+  "title": [
+   "قبل وبعد",
+   "Before and after"
+  ],
+  "desc": [
+   "نفس اللقطة: استوديو أبيض قبل المونتاج، ومرسم كامل بعده. اضغط على الصورة لتكبيرها.",
+   "The same shot: a white studio before editing, a full art workshop after. Tap a photo to enlarge it."
+  ]
+ },
  "work": {
   "items": [
    {
@@ -87,7 +97,11 @@ window.VA={
     "vertical": true,
     "preview": "media/work-vfx-loop.mp4",
     "top": "media/top-vfx.mp4",
-    "topPoster": "media/top-vfx.jpg"
+    "topPoster": "media/top-vfx.jpg",
+    "topTitle": [
+     "إعلان لطب الأسنان",
+     "A dental ad"
+    ]
    },
    {
     "type": "m",
