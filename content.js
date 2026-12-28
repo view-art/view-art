@@ -331,5 +331,31 @@ window.VA={
  "footer": [
   "View Art، صناعة المحتوى الطبي والإعلانات",
   "View Art, medical content and advertising"
- ]
+ ],
+ "designs": {
+  "title": [
+   "تصاميم توقف التمرير",
+   "Designs that stop the scroll"
+  ],
+  "lead": [
+   "فكرة واحدة واضحة في كل تصميم. اضغط على التصميم لتكبيره.",
+   "One clear idea in every design. Tap a design to enlarge it."
+  ],
+  "items": [
+   {
+    "title": [
+     "من الشاشة لباب محلّك",
+     "From the screen to your shop door"
+    ],
+    "image": "media/design-phone.webp"
+   },
+   {
+    "title": [
+     "خلّي الزبون هو اللي يجيك",
+     "Let the customer come to you"
+    ],
+    "image": "media/design-magnet.webp"
+   }
+  ]
+ }
 };
