@@ -68,7 +68,9 @@ window.VA={
     ],
     "video": "media/viewart-intro.mp4",
     "poster": "media/viewart-intro.jpg",
-    "vertical": true
+    "vertical": true,
+    "top": "media/top-intro.mp4",
+    "topPoster": "media/top-intro.jpg"
    },
    {
     "type": "m",
@@ -83,7 +85,9 @@ window.VA={
     "video": "media/work-vfx.mp4",
     "poster": "media/work-vfx.jpg",
     "vertical": true,
-    "preview": "media/work-vfx-loop.mp4"
+    "preview": "media/work-vfx-loop.mp4",
+    "top": "media/top-vfx.mp4",
+    "topPoster": "media/top-vfx.jpg"
    },
    {
     "type": "m",
