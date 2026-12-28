@@ -344,20 +344,6 @@ window.VA={
   "items": [
    {
     "title": [
-     "من الشاشة لباب محلّك",
-     "From the screen to your shop door"
-    ],
-    "image": "media/design-phone.webp"
-   },
-   {
-    "title": [
-     "خلّي الزبون هو اللي يجيك",
-     "Let the customer come to you"
-    ],
-    "image": "media/design-magnet.webp"
-   },
-   {
-    "title": [
      "الضباب مو بالطريق، افحص نظرك",
      "The fog is not on the road. Check your eyesight"
     ],
@@ -383,6 +369,48 @@ window.VA={
      "Your most precious possession"
     ],
     "image": "media/design-eye-museum.webp"
+   },
+   {
+    "title": [
+     "مفتاحك صار جاهز",
+     "Your key is ready"
+    ],
+    "image": "media/design-estate-key.webp"
+   },
+   {
+    "title": [
+     "بيت أحلامك أقرب مما تتخيّل",
+     "Your dream home is closer than you think"
+    ],
+    "image": "media/design-estate-island.webp"
+   },
+   {
+    "title": [
+     "الموقع يفرق",
+     "Location makes the difference"
+    ],
+    "image": "media/design-estate-pin.webp"
+   },
+   {
+    "title": [
+     "بيتك أثمن ما تملك",
+     "Your home is your most valuable possession"
+    ],
+    "image": "media/design-estate-safe.webp"
+   },
+   {
+    "title": [
+     "من الشاشة لباب محلّك",
+     "From the screen to your shop door"
+    ],
+    "image": "media/design-phone.webp"
+   },
+   {
+    "title": [
+     "خلّي الزبون هو اللي يجيك",
+     "Let the customer come to you"
+    ],
+    "image": "media/design-magnet.webp"
    }
   ]
  }
