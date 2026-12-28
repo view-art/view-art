@@ -73,6 +73,21 @@ window.VA={
    {
     "type": "m",
     "title": [
+     "قبل وبعد",
+     "Before and after"
+    ],
+    "desc": [
+     "View Art × Wing: إعلان لطب الأسنان، صوّرناه في استوديو أبيض ونقلناه بالـVFX إلى مرسم وعيادة.",
+     "View Art × Wing: a dental ad filmed in a white studio, then moved to an art workshop and a clinic with VFX."
+    ],
+    "video": "media/work-vfx.mp4",
+    "poster": "media/work-vfx.jpg",
+    "vertical": true,
+    "preview": "media/work-vfx-loop.mp4"
+   },
+   {
+    "type": "m",
+    "title": [
      "دواؤك بأمان",
      "Your medicine, safely"
     ],
@@ -138,20 +153,6 @@ window.VA={
     ],
     "video": "media/real-coffee.mp4",
     "poster": "media/real-coffee.jpg",
-    "vertical": false
-   },
-   {
-    "type": "a",
-    "title": [
-     "خلف الكاميرا",
-     "Behind the camera"
-    ],
-    "desc": [
-     "التحضير الجيد نصف اللقطة",
-     "Good preparation is half the shot"
-    ],
-    "video": "media/real-camera.mp4",
-    "poster": "media/real-camera.jpg",
     "vertical": false
    }
   ],

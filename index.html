@@ -149,7 +149,7 @@ footer{text-align:center;color:var(--dim);padding:36px 18px 10px;font-size:15px}
 </main>
 <footer data-c="footer" data-en="View Art, medical, real estate and advertising content">View Art، محتوى طبي وعقاري وإعلانات</footer>
 <nav class="dock" data-al="التنقل|Navigation" aria-label="التنقل"><span id="ind"></span><a href="#top" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11L12 4L20 11V20H14.500V14H9.500V20H4Z"/></svg><span data-en="Home">الرئيسية</span></a><a href="#work"><svg class="i" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 10H20.500M9 5V10M15 5V10"/></svg><span data-en="Work">الأعمال</span></a><a href="#contact" class="plus" data-al="ابدأ مشروعك|Start a project" aria-label="ابدأ مشروعك"><svg class="i" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></a><a href="#services"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.800"/><circle cx="8.500" cy="15" r="4.800"/><circle cx="15.500" cy="15" r="4.800"/></svg><span data-en="Services">خدماتنا</span></a><a href="#process"><svg class="i" viewBox="0 0 24 24"><path d="M4 7H14M4 12H20M9 17H20"/></svg><span data-en="Process">كيف نعمل</span></a></nav>
-<script src="content.js?v=4"></script>
+<script src="content.js?v=5"></script>
 <script>
 (()=>{
 const $=i=>document.getElementById(i),A=q=>[...document.querySelectorAll(q)];let en=false,cur=0,seen=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -180,7 +180,7 @@ const run=v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
 // Featured work
 $('vid').innerHTML=W.map(w=>w.vertical?`<div class="bk"></div>`:'').join('')+W.map(w=>`<video ${w.video?`src="${esc(w.preview||w.video)}"`:""} poster="${esc(w.poster)}" ${w.vertical?'class="tall"':""} muted loop playsinline preload="metadata"></video>`).join('');
 const vs=A('#vid video'),LEN=5,bk=A('#vid .bk'),tl=W.map((w,i)=>w.vertical?i:-1).filter(i=>i>=0);bk.forEach((b,j)=>b.style.backgroundImage=`url("${encodeURI(W[tl[j]].poster)}")`);const pl=$('pl'),pz=$('pvid');let q=0,hold=calm,vis=false;
-const label=()=>{const w=W[cur];if(!w)return;$('sw').innerHTML=[`<span class="k" style="--i:0;display:block">${T(M[w.type==='m'?1:0])}</span>`,`<h3 style="--i:1">${H(w.title)}</h3>`,`<p style="--i:2">${H(w.desc)}</p>`,w.vertical&&w.video?`<button class="full" type="button" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>${en?'Watch with sound':'شاهد مع الصوت'}</button>`:''].join('');$('ct').textContent=`${cur+1} / ${W.length}`};
+const label=()=>{const w=W[cur];if(!w)return;$('sw').innerHTML=[`<span class="k" style="--i:0;display:block">${T(M[w.type==='m'?1:0])}</span>`,`<h3 style="--i:1">${H(w.title)}</h3>`,`<p style="--i:2">${H(w.desc)}</p>`,w.vertical&&w.video&&!w.silent?`<button class="full" type="button" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>${en?'Watch with sound':'شاهد مع الصوت'}</button>`:''].join('');$('ct').textContent=`${cur+1} / ${W.length}`};
 const show=i=>{const o=cur;cur=(i+W.length)%(W.length||1)||0;q=0;vs.forEach((v,j)=>{v.classList.toggle('was',j===o&&o!==cur);v.classList.toggle('on',j===cur);if(j===cur&&vis&&!calm)run(v);else if(j!==o)v.pause()});bk.forEach((b,j)=>b.classList.toggle('on',tl[j]===cur));A('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));label()};
 const tabs=()=>{$('tabs').innerHTML=W.map((w,i)=>`<button type="button" id="t${i}" aria-label="${H(w.title)}"><img src="${esc(w.poster)}" alt=""></button>`).join('');A('#tabs button').forEach((b,i)=>b.onclick=()=>show(i));show(cur)};
 // Full player with sound for vertical reels
@@ -215,7 +215,7 @@ const scroll=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;
 addEventListener('resize',move);
 const P=A('#tl>div');let last=0;
 const loop=ms=>{const s=ms/1000,dt=Math.min(.1,s-last);last=s;$('tc').textContent=code(s);
- if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].preview?9.7:W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
+ if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].silent?8:W[cur].preview?9.7:W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
  if(!S.paused)$('rc').textContent=code(S.currentTime);
  const x=s/9%1,n=Math.floor(x*4),w=$('tl').clientWidth-44;P.forEach((p,i)=>p.classList.toggle('now',i===n));$('hd').style.transform=`translateX(${(document.documentElement.dir==='rtl'?-1:1)*(22+x*w)}px)`;
  requestAnimationFrame(loop)};

@@ -80,8 +80,8 @@ const video=f=>new Promise((ok,no)=>{if(f.size>MAX)return no(Error(`حجم ال�
 $('m').addEventListener('change',async e=>{const a=e.target.dataset.u,f=e.target.files?.[0];if(!a||!f)return;say('جاري تجهيز الملف...');
  try{const [k,t,i]=a.split('.');let r;
  if(k==='logo')D.brand.logo=await image(f,500,true);
- else if(k==='w'&&t==='p'){Object.assign(D.work.items[i],{poster:await image(f),video:''});delete D.work.items[i].preview}
- else{r=await video(f);if(k==='w'){Object.assign(D.work.items[i],{video:r.video,poster:r.poster,vertical:r.vertical});delete D.work.items[i].preview}if(k==='reel')Object.assign(D.reel,{video:r.video,poster:r.poster});if(k==='card')Object.assign(D.reel,{cardVideo:r.video,cardPoster:r.poster})}
+ else if(k==='w'&&t==='p'){Object.assign(D.work.items[i],{poster:await image(f),video:''});delete D.work.items[i].preview;delete D.work.items[i].silent}
+ else{r=await video(f);if(k==='w'){Object.assign(D.work.items[i],{video:r.video,poster:r.poster,vertical:r.vertical});delete D.work.items[i].preview;delete D.work.items[i].silent}if(k==='reel')Object.assign(D.reel,{video:r.video,poster:r.poster});if(k==='card')Object.assign(D.reel,{cardVideo:r.video,cardPoster:r.poster})}
  touch();draw();if(r?.mov)say('تم، لكن صيغة MOV لا تعمل على كل الأجهزة. الأفضل MP4.','e');else if(r?.mb>12)say(`تم، لكن الفيديو ${Math.round(r.mb)} ميغابايت وسيبطئ الموقع على الجوال.`,'e')
  }catch(x){say(x.message,'e')}e.target.value=''});
 $('m').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,L=b.dataset.k&&D[b.dataset.k].items;
