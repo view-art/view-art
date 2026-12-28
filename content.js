@@ -355,6 +355,34 @@ window.VA={
      "Let the customer come to you"
     ],
     "image": "media/design-magnet.webp"
+   },
+   {
+    "title": [
+     "الضباب مو بالطريق، افحص نظرك",
+     "The fog is not on the road. Check your eyesight"
+    ],
+    "image": "media/design-eye-light.webp"
+   },
+   {
+    "title": [
+     "عينك عطشانة؟",
+     "Is your eye thirsty?"
+    ],
+    "image": "media/design-eye-dry.webp"
+   },
+   {
+    "title": [
+     "كم ساعة شاشة تتحمّل عينك؟",
+     "How many screen hours can your eyes take?"
+    ],
+    "image": "media/design-eye-screen.webp"
+   },
+   {
+    "title": [
+     "أغلى ما تملك",
+     "Your most precious possession"
+    ],
+    "image": "media/design-eye-museum.webp"
    }
   ]
  }
