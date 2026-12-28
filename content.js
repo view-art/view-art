@@ -5,12 +5,12 @@ window.VA={
  },
  "hero": {
   "title": [
-   "ننقل محتواك إلى المستوى الاحترافي",
-   "Your content, taken to a professional level"
+   "نصوّر عملك كما يستحق أن يُرى",
+   "We film your work the way it deserves to be seen"
   ],
   "sub": [
-   "صناعة المحتوى الطبي والإعلانات",
-   "Medical content and advertising"
+   "محتوى طبي وعقاري وإعلانات",
+   "Medical, real estate and advertising content"
   ]
  },
  "cards": {
@@ -20,8 +20,8 @@ window.VA={
     "Medical"
    ],
    "d": [
-    "أطباء وعيادات ومراكز",
-    "Doctors, clinics, centres"
+    "أطباء وعيادات وصيدليات",
+    "Doctors, clinics, pharmacies"
    ]
   },
   "a": {
@@ -30,13 +30,13 @@ window.VA={
     "Ads"
    ],
    "d": [
-    "منتجات وعلامات ومتاجر",
-    "Products, brands, shops"
+    "عقارات ومتاجر ومنتجات",
+    "Real estate, shops, products"
    ]
   },
   "watch": [
-   "شاهد اللقطات",
-   "Watch the frames"
+   "شاهد أسلوبنا",
+   "See our style"
   ]
  },
  "work": {
@@ -44,12 +44,12 @@ window.VA={
    {
     "type": "m",
     "title": [
-     "حضور طبي يليق باختصاصكم",
+     "حضور طبي يليق باختصاصك",
      "A medical presence worthy of your specialty"
     ],
     "desc": [
-     "محتوى طبي احترافي للعيادات والمراكز الطبية والصيدليات، من الفكرة إلى التصوير والإخراج والمونتاج.",
-     "Professional medical content for clinics, medical centres and pharmacies, from the idea to filming, directing and editing."
+     "محتوى للعيادات والمراكز والصيدليات، من الفكرة إلى المونتاج.",
+     "Content for clinics, centres and pharmacies, from idea to edit."
     ],
     "video": "media/viewart-intro.mp4",
     "poster": "media/viewart-intro.jpg",
@@ -62,8 +62,8 @@ window.VA={
      "Your medicine, safely"
     ],
     "desc": [
-     "حملة توعية دوائية",
-     "Medication awareness campaign"
+     "توعية دوائية بلغة يفهمها الجميع",
+     "Medication awareness everyone can follow"
     ],
     "video": "pills.mp4",
     "poster": "pills.jpg",
@@ -72,12 +72,12 @@ window.VA={
    {
     "type": "m",
     "title": [
-     "رحلة زراعة السن",
-     "The implant, explained"
+     "زراعة السن خطوة بخطوة",
+     "The dental implant, step by step"
     ],
     "desc": [
-     "أنيميشن يشرح الإجراء للمريض",
-     "Animation that walks patients through it"
+     "أنيميشن يجيب عن سؤال المريض قبل أن يسأله",
+     "Animation that answers patients before they ask"
     ],
     "video": "implant.mp4",
     "poster": "implant.jpg",
@@ -90,8 +90,8 @@ window.VA={
      "Night perfume"
     ],
     "desc": [
-     "فيلم منتج قصير",
-     "Short product film"
+     "المنتج وحده بطل المشهد",
+     "The product is the only star"
     ],
     "video": "perfume.mp4",
     "poster": "perfume.jpg",
@@ -104,8 +104,8 @@ window.VA={
      "A minute with the doctor"
     ],
     "desc": [
-     "سلسلة فيديوهات توعوية",
-     "Health awareness series"
+     "معلومة طبية واحدة في دقيقة واحدة",
+     "One medical fact in one minute"
     ],
     "video": "stetho.mp4",
     "poster": "stetho.jpg",
@@ -118,8 +118,8 @@ window.VA={
      "Dawn coffee"
     ],
     "desc": [
-     "إعلان لمقهى",
-     "Café commercial"
+     "إعلان مقهى تكاد تشمّ رائحته",
+     "A café ad you can almost smell"
     ],
     "video": "coffee.mp4",
     "poster": "coffee.jpg",
@@ -132,8 +132,8 @@ window.VA={
      "Behind the camera"
     ],
     "desc": [
-     "كواليس حملة إعلانية",
-     "Behind the scenes of a campaign"
+     "هكذا يبدو يوم التصوير",
+     "What a shoot day looks like"
     ],
     "video": "camera2.mp4",
     "poster": "camera2.jpg",
@@ -141,12 +141,12 @@ window.VA={
    }
   ],
   "title": [
-   "قصص تُفهم وتبقى في الذاكرة",
-   "Stories people understand and remember"
+   "شاهد بنفسك قبل أن تقرّر",
+   "See for yourself before you decide"
   ],
   "lead": [
-   "ريلز من إنتاجنا، ومشاهد تصوّرية صممناها لتعرض أسلوبنا.",
-   "A reel we produced, and concept scenes we designed to show our style."
+   "ريلز من إنتاجنا، ومشاهد تجريبية تريك أسلوبنا.",
+   "A reel we produced, with concept scenes we designed to show you our style."
   ]
  },
  "services": {
@@ -158,8 +158,8 @@ window.VA={
      "Awareness videos with doctors"
     ],
     "desc": [
-     "إعداد النص والتصوير والمونتاج بلغة يفهمها المريض.",
-     "Script, filming and editing in language patients understand."
+     "نكتب النص ونصوّر ونمنتج، وأنت تتكلم براحتك أمام الكاميرا.",
+     "We write, film and edit. You speak naturally on camera."
     ]
    },
    {
@@ -169,19 +169,19 @@ window.VA={
      "Commercials"
     ],
     "desc": [
-     "من الفكرة والسيناريو إلى النسخة النهائية.",
-     "From idea and script to the final cut."
+     "فكرة وسيناريو وتصوير ومونتاج، حتى تستلم إعلانًا جاهزًا للنشر.",
+     "Idea, script, filming and editing, until you receive an ad ready to post."
     ]
    },
    {
     "icon": "pulse",
     "title": [
-     "رسوم وأنيميشن طبي",
+     "أنيميشن طبي",
      "Medical animation"
     ],
     "desc": [
-     "شرح الحالات والإجراءات بصرياً خطوة بخطوة.",
-     "Conditions and procedures shown step by step."
+     "نشرح الحالة أو العملية بالصورة، فيفهمها المريض قبل أن يدخل العيادة.",
+     "We show the condition or procedure, so patients understand it before they walk in."
     ]
    },
    {
@@ -191,8 +191,8 @@ window.VA={
      "Product shoots"
     ],
     "desc": [
-     "لقطات ثابتة ومتحركة للمتاجر والحملات.",
-     "Stills and motion for shops and campaigns."
+     "صور ولقطات متحركة تُظهر التفاصيل التي تبيع منتجك.",
+     "Stills and motion that show the details that sell your product."
     ]
    },
    {
@@ -202,8 +202,8 @@ window.VA={
      "Clinic shoots"
     ],
     "desc": [
-     "المكان والفريق والأجهزة بصورة تليق بها.",
-     "The place, the team and the equipment at their best."
+     "المكان والفريق والأجهزة، ليطمئن المريض قبل أول زيارة.",
+     "The place, team and equipment, so patients feel at ease before the first visit."
     ]
    },
    {
@@ -213,8 +213,8 @@ window.VA={
      "Motion graphics"
     ],
     "desc": [
-     "شرح الخدمة أو العرض في ثوانٍ قليلة.",
-     "A service or offer explained in seconds."
+     "عرضك أو خدمتك واضحة في ثوانٍ قليلة.",
+     "Your offer or service made clear in seconds."
     ]
    },
    {
@@ -224,8 +224,8 @@ window.VA={
      "Content for doctors"
     ],
     "desc": [
-     "خطة شهرية وتصاميم ومقاطع قصيرة لحسابات التواصل.",
-     "Monthly plan, designs and short clips for social accounts."
+     "خطة شهرية وتصاميم وريلز لحسابك، وأنت تتفرّغ لمرضاك.",
+     "A monthly plan, designs and reels for your account, while you focus on patients."
     ]
    },
    {
@@ -235,18 +235,18 @@ window.VA={
      "Campaign design"
     ],
     "desc": [
-     "هوية بصرية موحدة لكل منصات النشر.",
-     "One visual identity across every platform."
+     "فكرة واحدة قوية وشكل موحّد على كل المنصات.",
+     "One strong idea and one look across every platform."
     ]
    }
   ],
   "title": [
-   "كل شيء من النص إلى الشاشة",
-   "Everything from script to screen"
+   "اختر ما يحتاجه عملك",
+   "Pick what your business needs"
   ],
   "lead": [
-   "افتح أي خدمة لترى ما تشمله.",
-   "Open any service to see what it includes."
+   "اضغط على أي خدمة لتعرف ماذا ستستلم.",
+   "Tap any service to see what you get."
   ]
  },
  "reel": {
@@ -255,24 +255,24 @@ window.VA={
   "cardVideo": "reel.mp4",
   "cardPoster": "reel.jpg",
   "title": [
-   "كل لقطة لها إضاءتها",
-   "Every shot lit with intent"
+   "كل لقطة محسوبة",
+   "Every shot has a reason"
   ],
   "label": [
-   "أسلوبنا في لقطات",
-   "Our style in shots"
+   "أسلوبنا في ثوانٍ",
+   "Our style in seconds"
   ]
  },
  "process": {
   "steps": [
    {
     "title": [
-     "نفهم",
-     "Understand"
+     "نسمعك",
+     "Listen"
     ],
     "desc": [
-     "نحدد الهدف والجمهور والمنصة قبل أي تصوير.",
-     "We settle the goal, the audience and the platform before filming."
+     "تحكي لنا هدفك ومن هو زبونك، ونختار المنصة قبل أي تصوير.",
+     "You tell us your goal and your customer. We pick the platform before filming."
     ]
    },
    {
@@ -281,8 +281,8 @@ window.VA={
      "Write"
     ],
     "desc": [
-     "نجهز الفكرة والنص، ويراجع الطبيب المعلومات في المحتوى الطبي.",
-     "We prepare the idea and script. A doctor reviews medical information."
+     "نجهّز الفكرة والنص. وفي المحتوى الطبي، تراجع أنت كل معلومة.",
+     "We prepare the idea and script. For medical content, you review every fact."
     ]
    },
    {
@@ -291,24 +291,24 @@ window.VA={
      "Film"
     ],
     "desc": [
-     "إضاءة وصوت وصورة، مع احترام خصوصية المرضى وموافقتهم.",
-     "Light, sound and picture, with patient privacy and consent respected."
+     "نضبط الضوء والصوت والصورة، ولا يظهر أي مريض إلا بموافقته.",
+     "We set light, sound and picture. No patient appears without consent."
     ]
    },
    {
     "title": [
-     "نُخرج",
-     "Finish"
+     "نسلّمك",
+     "Deliver"
     ],
     "desc": [
-     "مونتاج وتلوين ونسخ بمقاسات جاهزة لكل منصة.",
-     "Editing, colour and versions sized for each platform."
+     "مونتاج وتلوين، ونسخة بمقاس كل منصة.",
+     "Editing, colour and a version sized for each platform."
     ]
    }
   ],
   "title": [
-   "من الفكرة إلى النسخة النهائية",
-   "From idea to final cut"
+   "أربع خطوات وعملك جاهز",
+   "Four steps and your work is ready"
   ]
  },
  "contact": {
@@ -320,26 +320,26 @@ window.VA={
    ""
   ],
   "title": [
-   "مشروعك القادم يبدأ من هنا",
-   "Your next project starts here"
+   "احكِ لنا عن مشروعك",
+   "Tell us about your project"
   ],
   "lead": [
-   "محتوى طبي أو إعلان، نأخذه من الفكرة الأولى إلى نسخة جاهزة للنشر.",
-   "Medical content or an ad, we take it from the first idea to a version ready to post."
+   "أرسل لنا فكرتك على واتساب ولو بسطر واحد، ونكملها معك حتى تصبح جاهزة للنشر.",
+   "Send us your idea on WhatsApp, even one line, and we take it with you until it is ready to post."
   ]
  },
  "footer": [
-  "View Art، صناعة المحتوى الطبي والإعلانات",
-  "View Art, medical content and advertising"
+  "View Art، محتوى طبي وعقاري وإعلانات",
+  "View Art, medical, real estate and advertising content"
  ],
  "designs": {
   "title": [
-   "تصاميم توقف التمرير",
-   "Designs that stop the scroll"
+   "فكرة واحدة توقف التمرير",
+   "One idea that stops the scroll"
   ],
   "lead": [
-   "فكرة واحدة واضحة في كل تصميم. اضغط على التصميم لتكبيره.",
-   "One clear idea in every design. Tap a design to enlarge it."
+   "نماذج من أفكارنا للعيادات والعقارات والمتاجر. اضغط على أي تصميم لتكبيره.",
+   "Samples of our ideas for clinics, real estate and shops. Tap a design to enlarge it."
   ],
   "items": [
    {
