@@ -320,7 +320,7 @@ window.VA={
    ""
   ],
   "title": [
-   "احكِ لنا عن مشروعك",
+   "احجيلنا عن مشروعك",
    "Tell us about your project"
   ],
   "lead": [
