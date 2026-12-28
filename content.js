@@ -35,8 +35,8 @@ window.VA={
    ]
   },
   "watch": [
-   "شاهد أسلوبنا",
-   "See our style"
+   "شاهد اللقطات",
+   "Watch the shots"
   ]
  },
  "work": {
@@ -65,8 +65,8 @@ window.VA={
      "توعية دوائية بلغة يفهمها الجميع",
      "Medication awareness everyone can follow"
     ],
-    "video": "pills.mp4",
-    "poster": "pills.jpg",
+    "video": "media/real-pills.mp4",
+    "poster": "media/real-pills.jpg",
     "vertical": false
    },
    {
@@ -76,11 +76,11 @@ window.VA={
      "The dental implant, step by step"
     ],
     "desc": [
-     "أنيميشن يجيب عن سؤال المريض قبل أن يسأله",
-     "Animation that answers patients before they ask"
+     "شرح يجيب عن سؤال المريض قبل أن يسأله",
+     "An explanation that answers patients before they ask"
     ],
-    "video": "implant.mp4",
-    "poster": "implant.jpg",
+    "video": "media/real-implant.mp4",
+    "poster": "media/real-implant.jpg",
     "vertical": false
    },
    {
@@ -93,8 +93,8 @@ window.VA={
      "المنتج وحده بطل المشهد",
      "The product is the only star"
     ],
-    "video": "perfume.mp4",
-    "poster": "perfume.jpg",
+    "video": "media/real-perfume.mp4",
+    "poster": "media/real-perfume.jpg",
     "vertical": false
    },
    {
@@ -107,8 +107,8 @@ window.VA={
      "معلومة طبية واحدة في دقيقة واحدة",
      "One medical fact in one minute"
     ],
-    "video": "stetho.mp4",
-    "poster": "stetho.jpg",
+    "video": "media/real-doctor.mp4",
+    "poster": "media/real-doctor.jpg",
     "vertical": false
    },
    {
@@ -118,11 +118,11 @@ window.VA={
      "Dawn coffee"
     ],
     "desc": [
-     "إعلان مقهى تكاد تشمّ رائحته",
-     "A café ad you can almost smell"
+     "إعلانات مقاهٍ تكاد تشمّ رائحتها",
+     "Café ads you can almost smell"
     ],
-    "video": "coffee.mp4",
-    "poster": "coffee.jpg",
+    "video": "media/real-coffee.mp4",
+    "poster": "media/real-coffee.jpg",
     "vertical": false
    },
    {
@@ -132,11 +132,11 @@ window.VA={
      "Behind the camera"
     ],
     "desc": [
-     "هكذا يبدو يوم التصوير",
-     "What a shoot day looks like"
+     "التحضير الجيد نصف اللقطة",
+     "Good preparation is half the shot"
     ],
-    "video": "camera2.mp4",
-    "poster": "camera2.jpg",
+    "video": "media/real-camera.mp4",
+    "poster": "media/real-camera.jpg",
     "vertical": false
    }
   ],
@@ -145,8 +145,8 @@ window.VA={
    "See for yourself before you decide"
   ],
   "lead": [
-   "ريلز من إنتاجنا، ومشاهد تجريبية تريك أسلوبنا.",
-   "A reel we produced, with concept scenes we designed to show you our style."
+   "ريلز من إنتاجنا، وصور توضيحية لأنواع المحتوى التي نقدّمها.",
+   "A reel we produced, and illustrative photos of the kinds of content we make."
   ]
  },
  "services": {
@@ -250,17 +250,17 @@ window.VA={
   ]
  },
  "reel": {
-  "video": "showreel.mp4",
-  "poster": "reel.jpg",
-  "cardVideo": "reel.mp4",
-  "cardPoster": "reel.jpg",
+  "video": "media/real-showreel.mp4",
+  "poster": "media/real-reel.jpg",
+  "cardVideo": "media/real-card.mp4",
+  "cardPoster": "media/real-reel.jpg",
   "title": [
    "كل لقطة محسوبة",
    "Every shot has a reason"
   ],
   "label": [
-   "أسلوبنا في ثوانٍ",
-   "Our style in seconds"
+   "أجواء التصوير",
+   "The mood of a shoot"
   ]
  },
  "process": {
