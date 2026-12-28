@@ -42,6 +42,21 @@ window.VA={
  "work": {
   "items": [
    {
+    "type": "a",
+    "title": [
+     "خلّي الكل يشوف شغلك",
+     "Let everyone see your work"
+    ],
+    "desc": [
+     "فديو View Art التعريفي، موشن ثلاثي الأبعاد من إنتاجنا.",
+     "The View Art promo, 3D motion we produced."
+    ],
+    "video": "media/viewart-promo.mp4",
+    "preview": "media/viewart-promo-loop.mp4",
+    "poster": "media/viewart-promo.jpg",
+    "vertical": true
+   },
+   {
     "type": "m",
     "title": [
      "حضور طبي يليق باختصاصك",
@@ -145,8 +160,8 @@ window.VA={
    "See for yourself before you decide"
   ],
   "lead": [
-   "ريلز من إنتاجنا، وصور توضيحية لأنواع المحتوى التي نقدّمها.",
-   "A reel we produced, and illustrative photos of the kinds of content we make."
+   "فديوهات من إنتاجنا، وصور توضيحية لأنواع المحتوى التي نقدّمها.",
+   "Videos we produced, and illustrative photos of the kinds of content we make."
   ]
  },
  "services": {

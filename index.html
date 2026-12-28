@@ -101,7 +101,7 @@ header::after{content:"";position:absolute;bottom:-1px;left:36px;right:36px;heig
 @media(max-width:680px){.vid{aspect-ratio:1}#sw{min-height:216px}.stage{grid-template-columns:minmax(0,1fr);border-radius:30px}.vid{order:-1;border-radius:20px}.stage .tx{padding:0 6px 8px}.tabs{display:flex;flex-wrap:wrap}.tabs button{flex:1 1 22%;width:auto;max-width:none;aspect-ratio:auto;height:66px;border-radius:14px}}
 </style>
 <div class="strip" aria-hidden="true"><div id="mq"></div></div>
-<section id="work"><h2 data-c="work.title" data-en="See for yourself before you decide">شاهد بنفسك قبل أن تقرّر</h2><p class="lead rv" data-c="work.lead" data-en="A reel we produced, and illustrative photos of the kinds of content we make.">ريلز من إنتاجنا، وصور توضيحية لأنواع المحتوى التي نقدّمها.</p>
+<section id="work"><h2 data-c="work.title" data-en="See for yourself before you decide">شاهد بنفسك قبل أن تقرّر</h2><p class="lead rv" data-c="work.lead" data-en="Videos we produced, and illustrative photos of the kinds of content we make.">فديوهات من إنتاجنا، وصور توضيحية لأنواع المحتوى التي نقدّمها.</p>
 <div class="stage rv" id="stage"><div class="tx"><div class="sw" id="sw"></div><div class="nv"><span class="mono" id="ct"></span><button class="rb" id="pv" type="button" data-al="السابق|Previous" aria-label="السابق"><svg class="i" viewBox="0 0 24 24"><path d="M14 6L8 12L14 18"/></svg></button><button class="rb" id="ps" type="button" data-al="إيقاف التبديل التلقائي|Pause autoplay" aria-label="إيقاف التبديل التلقائي" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path id="pp" d="M9 6V18M15 6V18"/></svg></button><button class="rb" id="nx" type="button" data-al="التالي|Next" aria-label="التالي"><svg class="i" viewBox="0 0 24 24"><path d="M10 6L16 12L10 18"/></svg></button></div></div><div class="vid" id="vid"></div></div><div class="tabs rv" id="tabs"></div></section>
 <dialog id="pl" data-al="مشغل الفيديو|Video player" aria-label="مشغل الفيديو"><button class="rb" id="px" type="button" data-al="إغلاق|Close" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button><video id="pvid" controls playsinline preload="none"></video></dialog>
 <section id="designs" hidden><h2 data-c="designs.title" data-en="One idea that stops the scroll">فكرة واحدة توقف التمرير</h2><p class="lead rv" data-c="designs.lead" data-en="Samples of our ideas for clinics, real estate and shops. Tap a design to enlarge it.">نماذج من أفكارنا للعيادات والعقارات والمتاجر. اضغط على أي تصميم لتكبيره.</p><div class="dg" id="dg"></div></section>
@@ -149,7 +149,7 @@ footer{text-align:center;color:var(--dim);padding:36px 18px 10px;font-size:15px}
 </main>
 <footer data-c="footer" data-en="View Art, medical, real estate and advertising content">View Art، محتوى طبي وعقاري وإعلانات</footer>
 <nav class="dock" data-al="التنقل|Navigation" aria-label="التنقل"><span id="ind"></span><a href="#top" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11L12 4L20 11V20H14.500V14H9.500V20H4Z"/></svg><span data-en="Home">الرئيسية</span></a><a href="#work"><svg class="i" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 10H20.500M9 5V10M15 5V10"/></svg><span data-en="Work">الأعمال</span></a><a href="#contact" class="plus" data-al="ابدأ مشروعك|Start a project" aria-label="ابدأ مشروعك"><svg class="i" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg></a><a href="#services"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.800"/><circle cx="8.500" cy="15" r="4.800"/><circle cx="15.500" cy="15" r="4.800"/></svg><span data-en="Services">خدماتنا</span></a><a href="#process"><svg class="i" viewBox="0 0 24 24"><path d="M4 7H14M4 12H20M9 17H20"/></svg><span data-en="Process">كيف نعمل</span></a></nav>
-<script src="content.js?v=3"></script>
+<script src="content.js?v=4"></script>
 <script>
 (()=>{
 const $=i=>document.getElementById(i),A=q=>[...document.querySelectorAll(q)];let en=false,cur=0,seen=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -178,7 +178,7 @@ const serv=()=>{const o=A('#sv details').map(d=>d.open);$('sv').innerHTML=V.map(
 const code=s=>[s/3600,s/60%60,s%60,s%1*25].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
 const run=v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
 // Featured work
-$('vid').innerHTML=W.map(w=>w.vertical?`<div class="bk"></div>`:'').join('')+W.map(w=>`<video ${w.video?`src="${esc(w.video)}"`:""} poster="${esc(w.poster)}" ${w.vertical?'class="tall"':""} muted loop playsinline preload="metadata"></video>`).join('');
+$('vid').innerHTML=W.map(w=>w.vertical?`<div class="bk"></div>`:'').join('')+W.map(w=>`<video ${w.video?`src="${esc(w.preview||w.video)}"`:""} poster="${esc(w.poster)}" ${w.vertical?'class="tall"':""} muted loop playsinline preload="metadata"></video>`).join('');
 const vs=A('#vid video'),LEN=5,bk=A('#vid .bk'),tl=W.map((w,i)=>w.vertical?i:-1).filter(i=>i>=0);bk.forEach((b,j)=>b.style.backgroundImage=`url("${encodeURI(W[tl[j]].poster)}")`);const pl=$('pl'),pz=$('pvid');let q=0,hold=calm,vis=false;
 const label=()=>{const w=W[cur];if(!w)return;$('sw').innerHTML=[`<span class="k" style="--i:0;display:block">${T(M[w.type==='m'?1:0])}</span>`,`<h3 style="--i:1">${H(w.title)}</h3>`,`<p style="--i:2">${H(w.desc)}</p>`,w.vertical&&w.video?`<button class="full" type="button" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>${en?'Watch with sound':'شاهد مع الصوت'}</button>`:''].join('');$('ct').textContent=`${cur+1} / ${W.length}`};
 const show=i=>{const o=cur;cur=(i+W.length)%(W.length||1)||0;q=0;vs.forEach((v,j)=>{v.classList.toggle('was',j===o&&o!==cur);v.classList.toggle('on',j===cur);if(j===cur&&vis&&!calm)run(v);else if(j!==o)v.pause()});bk.forEach((b,j)=>b.classList.toggle('on',tl[j]===cur));A('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));label()};
@@ -215,7 +215,7 @@ const scroll=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;
 addEventListener('resize',move);
 const P=A('#tl>div');let last=0;
 const loop=ms=>{const s=ms/1000,dt=Math.min(.1,s-last);last=s;$('tc').textContent=code(s);
- if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
+ if(vis&&!hold&&!pl.open&&W.length>1){q+=dt/(W[cur].preview?9.7:W[cur].vertical?14:LEN);if(q>=1)show(cur+1)}const tb=$('t'+cur);if(tb)tb.style.setProperty('--q',hold?1:q);
  if(!S.paused)$('rc').textContent=code(S.currentTime);
  const x=s/9%1,n=Math.floor(x*4),w=$('tl').clientWidth-44;P.forEach((p,i)=>p.classList.toggle('now',i===n));$('hd').style.transform=`translateX(${(document.documentElement.dir==='rtl'?-1:1)*(22+x*w)}px)`;
  requestAnimationFrame(loop)};
