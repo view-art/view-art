@@ -54,6 +54,21 @@ window.VA={
    {
     "type": "a",
     "title": [
+     "تطبيق منجاح",
+     "The Minjah app"
+    ],
+    "desc": [
+     "إعلان ريل لتطبيق تعليمي: مونتاج وموشن ثلاثي الأبعاد وتصميم صوت.",
+     "A reel ad for a study app: editing, 3D motion and sound design."
+    ],
+    "video": "media/minjah.mp4",
+    "preview": "media/minjah-loop.mp4",
+    "poster": "media/minjah.jpg",
+    "vertical": true
+   },
+   {
+    "type": "a",
+    "title": [
      "خلّي الكل يشوف شغلك",
      "Let everyone see your work"
     ],
