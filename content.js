@@ -49,6 +49,16 @@ window.VA={
    "The same shot: a white studio before editing, a full art workshop after. Tap a photo to enlarge it."
   ]
  },
+ "ba2": {
+  "title": [
+   "قبل الموشن وبعده",
+   "Before and after motion"
+  ],
+  "desc": [
+   "إعلان تطبيق منجاح: نفس اللقطة قبل العناوين والموشن ثلاثي الأبعاد، وبعدها. اضغط على الصورة لتكبيرها.",
+   "The Minjah app ad: the same shot before the titles and 3D motion, and after. Tap a photo to enlarge it."
+  ]
+ },
  "work": {
   "items": [
    {
